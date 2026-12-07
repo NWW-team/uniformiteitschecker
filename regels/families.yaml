@@ -39,3 +39,36 @@ families:
     detectoren: [stappenplan, uitklapparagrafen, koppenstructuur, standaardzinnen, kernbeweringen]
     min_zusters: 5
     min_eensgezind: 0.8
+
+  # Legaliseren van buitenlandse documenten. Deze pagina's lezen we als markdown: de
+  # opmaak (uitklappers) doet er hier niet toe, de koppen, volgorde en links wel.
+  # Afwijken van de vaste opbouw is een afspraak, geen statistiek: de regels staan in
+  # regels/legaliseren.yaml, samen met de landen die bewust anders zijn.
+  - id: legaliseren-landenpaginas
+    naam: Legaliseren landenpagina's
+    inleiding: >-
+      Alle landenpagina's over het legaliseren van buitenlandse documenten volgen dezelfde
+      opbouw: intro, Let op, Goed om te weten, de stappen, Heeft u het document nog niet?,
+      Na legalisatie, Contact en Meer over legaliseren. Hieronder staat waar een pagina
+      daarvan afwijkt, waar de links niet kloppen en waar een tikfout of afwijkende
+      schrijfwijze staat.
+    bron_id: nww-nl
+    taal: nl
+    formaat: markdown
+    sitemap: https://www.nederlandwereldwijd.nl/paginas/sitemap.xml
+    pad_prefix: /legaliseren/buitenlandse-documenten/
+    # Staan onder dezelfde prefix, maar zijn geen landenpagina.
+    uitsluiten:
+      - documenten-buitenlandse-ambassades-consulaten-in-nederland
+      - landen-cdc
+      - bemiddeling-cdc
+    referentie:
+      apostille_landen: https://www.nederlandwereldwijd.nl/legaliseren/landen-apostille
+    detectoren:
+      - legaliseren_letop
+      - legaliseren_opbouw
+      - legaliseren_meer
+      - legaliseren_ambassade
+      - legaliseren_tekst
+    min_zusters: 5
+    min_eensgezind: 0.8

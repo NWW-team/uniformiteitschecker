@@ -85,6 +85,12 @@ class Pagina:
     tabellen: list[Tabel] = field(default_factory=list)
     secties: list[Sectie] = field(default_factory=list)
     extractie_versie: int = EXTRACTIE_VERSIE
+    # Alleen gevuld voor pagina's die als markdown zijn opgehaald (zie
+    # `bronnen/markdown.py`): de YAML-metadata, de markdown zelf en elke link met de kop
+    # waaronder hij staat.
+    metadata: dict[str, Any] = field(default_factory=dict)
+    markdown: str = ""
+    links: list[dict[str, Any]] = field(default_factory=list)
 
     def naar_json(self) -> str:
         """Eén regel JSON, met gesorteerde sleutels zodat git-diffs leesbaar blijven."""

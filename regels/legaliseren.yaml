@@ -1,0 +1,74 @@
+# Regels en bekende uitzonderingen voor de legaliseren-landenpagina's.
+#
+# Alles hieronder is een afspraak met de redactie. Een land op een uitzonderingslijst
+# wordt voor die ene controle overgeslagen; staat een ander land er ook niet goed voor,
+# dan komt dat gewoon in het rapport.
+
+# De zin onder de intro. {voorzetsel} is "in" of "op" (op eilanden: "op de Bahama's");
+# {land} komt uit de kop van de pagina.
+letop:
+  zin: "Wilt u een Nederlands document gebruiken {voorzetsel} {land}? Kijk dan op de pagina Legaliseren van Nederlandse documenten voor gebruik in het buitenland."
+  link_tekst: "Legaliseren van Nederlandse documenten voor gebruik in het buitenland"
+  link_pad: /legaliseren/nederlandse-documenten
+
+# Pagina's met een bewust andere opzet, omdat er niets (of niets gewoons) te legaliseren valt.
+# Ze doen niet mee aan de controle op vaste blokken en op de Let op-tekst.
+afwijkende_opzet:
+  - heilige-stoel   # er kan niets gelegaliseerd worden; verwijst naar de ambassade
+  - somalie         # op dit moment kan niets gelegaliseerd worden
+  - rusland         # eigen opzet met documenten die niet gelegaliseerd hoeven te worden
+
+# De vaste blokken in de volgorde waarin ze op elke pagina horen te staan.
+vaste_blokken:
+  - Goed om te weten
+  - Heeft u het document nog niet?
+  - Na legalisatie
+  - Contact
+  - Meer over legaliseren
+
+# Onderdelen van Na legalisatie, met de standaardtekst die overal hetzelfde hoort te zijn.
+na_legalisatie:
+  - Controle van uw document in Nederland
+  - Geldigheid van uw document
+
+# Landen waar eerst gelegaliseerd en daarna vertaald moet worden. Een ander land met
+# die volgorde komt in het rapport, zodat de redactie kan beoordelen of dat bewust is.
+omgekeerde_volgorde:
+  - japan
+  - mexico
+
+# De stap "Legalisatie door de Nederlandse ambassade" (of het consulaat-generaal) heeft
+# drie vaste onderdelen. Landen die er bewust een missen staan hier, met het onderdeel.
+ambassade_onderdelen:
+  - Hoe maakt u een afspraak?
+  - Hoeveel moet u betalen?
+  - Hoelang duurt het?
+bewuste_afwijkingen_ambassade:
+  cuba:
+    - Hoe maakt u een afspraak?
+  verenigde-arabische-emiraten:
+    - Hoe maakt u een afspraak?
+    - Hoeveel moet u betalen?
+
+# Apostille: onder Meer over legaliseren horen de links "Wat is een apostille?" en
+# "In welke landen is een apostille geldig?" precies dan, wanneer de pagina een apostille
+# noemt als manier om te legaliseren. Nederland erkent de apostille van deze landen
+# niet; de pagina noemt het wel (of niet) en dat is geen fout.
+apostille_niet_erkend:
+  - bangladesh
+  - pakistan
+
+meer_over_legaliseren:
+  altijd:
+    - /legaliseren/wat-is-legaliseren
+    - /buitenlandse-akte-omzetten
+    - /legaliseren/buitenlandse-documenten/landen-cdc
+  apostille:
+    - /legaliseren/apostille
+    - /legaliseren/landen-apostille
+  # Hoort bij de sectie "Hulp nodig bij het opvragen en legaliseren ...?".
+  bemiddeling: /legaliseren/buitenlandse-documenten/bemiddeling-cdc
+  bemiddeling_sectie: Hulp nodig bij het opvragen
+
+# Woorden die de tikfoutcontrole niet hoeft te melden (eigennamen, vaktermen).
+spelling_toegestaan: []

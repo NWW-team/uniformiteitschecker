@@ -120,3 +120,25 @@ LANDEN = [
 def zusters(**afwijkingen) -> list[Pagina]:
     """Tien pagina's met de standaardopbouw; `afwijkingen[land]` is een dict met kwargs."""
     return [synthetisch(land, **afwijkingen.get(land, {})) for land in LANDEN]
+
+
+# --- legaliseren-landenpaginas -----------------------------------------------------
+
+LEGALISEREN_FIXTURES = FIXTURES.parent / "legaliseren"
+LEGALISEREN_URL = "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/{}"
+
+
+def lees_legaliseren(land: str) -> str:
+    return (LEGALISEREN_FIXTURES / f"{land}.md").read_text(encoding="utf-8")
+
+
+def legaliseren_pagina(land: str, *, markdown: str | None = None) -> Pagina:
+    """Een echte landenpagina als markdown, of de variant ervan met aangepaste tekst."""
+    from checker.bronnen.markdown import lees_markdown_pagina
+
+    return lees_markdown_pagina(
+        markdown if markdown is not None else lees_legaliseren(land),
+        LEGALISEREN_URL.format(land),
+        familie="legaliseren-landenpaginas",
+        familie_sleutel=land,
+    )

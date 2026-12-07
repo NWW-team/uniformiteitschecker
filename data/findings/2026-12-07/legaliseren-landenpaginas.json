@@ -1,0 +1,818 @@
+{
+  "aantal_paginas": 218,
+  "bevindingen": [
+    {
+      "bewijs_hash": "1f3f9ea822f2772a34418d2bd34f48a15370f0b6",
+      "categorie": "Let op-tekst onder de intro",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "letop:andere-landnaam"
+      },
+      "regel_id": "legaliseren_letop",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 217,
+        "n": 218
+      },
+      "titel": "Andere landnaam in de Let op-zin dan in de kop",
+      "toelichting": "De zin gebruikt een afkorting of andere naam dan de kop van de pagina.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/verenigde-arabische-emiraten"
+      ],
+      "vingerafdruk": "7de267bfc43453af90bbbbf040d4a71c97e40ba7",
+      "voorgestelde_actie": "Beoordeel welke naam hoort.",
+      "waargenomen": "verenigde-arabische-emiraten: zin: “de VAE” · kop: “de Verenigde Arabische Emiraten”",
+      "zekerheid": "hoog",
+      "zusters": [
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/afghanistan",
+          "variant": "afghanistan",
+          "waarde": "in Afghanistan"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/albanie",
+          "variant": "albanie",
+          "waarde": "in Albanië"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/algerije",
+          "variant": "algerije",
+          "waarde": "in Algerije"
+        }
+      ]
+    },
+    {
+      "bewijs_hash": "5a74626fb4574b6bbf78db7672c98aa619e669d1",
+      "categorie": "Let op-tekst onder de intro",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "letop:andere-zin"
+      },
+      "regel_id": "legaliseren_letop",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 217,
+        "n": 218
+      },
+      "titel": "Let op-zin wijkt af van de standaardzin",
+      "toelichting": "De Let op-zin is overal hetzelfde, op de landnaam en “in” of “op” na.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kazachstan"
+      ],
+      "vingerafdruk": "f6d79ba77b9c5f6e928923904ba642d8cdda0f6a",
+      "voorgestelde_actie": "Gebruik de standaardzin.",
+      "waargenomen": "kazachstan: “…Kijk dan op de pagina Legaliseren van Nederlandse documenten”",
+      "zekerheid": "hoog",
+      "zusters": [
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/afghanistan",
+          "variant": "afghanistan",
+          "waarde": "in Afghanistan"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/albanie",
+          "variant": "albanie",
+          "waarde": "in Albanië"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/algerije",
+          "variant": "algerije",
+          "waarde": "in Algerije"
+        }
+      ]
+    },
+    {
+      "bewijs_hash": "4bf2b1af2e94d8f3a7bdf8f87fbe15638703cbc0",
+      "categorie": "Let op-tekst onder de intro",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "letop:schrijfwijze-landnaam"
+      },
+      "regel_id": "legaliseren_letop",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 7,
+        "eens": 211,
+        "n": 218
+      },
+      "titel": "Landnaam in de kop en in de Let op-zin is anders geschreven",
+      "toelichting": "Dezelfde landnaam, maar met een ander koppelteken of andere hoofdletters.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/equatoriaal-guinea",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/frans-guyana",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/guinee-bissau",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/papoea-nieuw-guinea",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/saint-kitts-en-nevis",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/saint-vincent-en-de-grenadines",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/sao-tome-en-principe"
+      ],
+      "vingerafdruk": "1689df6fda23e1a89c358f50e0b94340d57d947d",
+      "voorgestelde_actie": "Schrijf de landnaam overal hetzelfde.",
+      "waargenomen": "equatoriaal-guinea: zin: “Equatoriaal-Guinea” · kop: “Equatoriaal Guinea” | frans-guyana: zin: “Frans-Guyana” · kop: “Frans Guyana” | guinee-bissau: zin: “Guinee-Bissau” · kop: “Guinee Bissau” | papoea-nieuw-guinea: zin: “Papoea-Nieuw-Guinea” · kop: “Papoea Nieuw Guinea” | saint-kitts-en-nevis: zin: “Saint Kitts en Nevis” · kop: “Saint Kitts En Nevis” | saint-vincent-en-de-grenadines: zin: “Saint Vincent en de Grenadines” · kop: “Saint Vincent En De Grenadines” | sao-tome-en-principe: zin: “São Tomé en Príncipe” · kop: “Sao-Tomé en Principe”",
+      "zekerheid": "middel",
+      "zusters": [
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/afghanistan",
+          "variant": "afghanistan",
+          "waarde": "in Afghanistan"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/albanie",
+          "variant": "albanie",
+          "waarde": "in Albanië"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/algerije",
+          "variant": "algerije",
+          "waarde": "in Algerije"
+        }
+      ]
+    },
+    {
+      "bewijs_hash": "ee3bcabeb40f6d96371f970307c2164f40ecef6d",
+      "categorie": "Let op-tekst onder de intro",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "letop:spatie-landnaam"
+      },
+      "regel_id": "legaliseren_letop",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 4,
+        "eens": 214,
+        "n": 218
+      },
+      "titel": "Extra spatie bij de landnaam in de Let op-zin",
+      "toelichting": "Er staat een spatie te veel voor of na de landnaam.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/grenada",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/singapore",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/suriname",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/taiwan"
+      ],
+      "vingerafdruk": "0ea0138fbabb07c03dfe52aa116d837a165ce1a3",
+      "voorgestelde_actie": "Haal de extra spatie weg.",
+      "waargenomen": "grenada: “Grenada ” | singapore: “Singapore ” | suriname: “Suriname ” | taiwan: “Taiwan ”",
+      "zekerheid": "middel",
+      "zusters": [
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/afghanistan",
+          "variant": "afghanistan",
+          "waarde": "in Afghanistan"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/albanie",
+          "variant": "albanie",
+          "waarde": "in Albanië"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/algerije",
+          "variant": "algerije",
+          "waarde": "in Algerije"
+        }
+      ]
+    },
+    {
+      "bewijs_hash": "32832505d67790e36d5043edc1843d7edd0a5b45",
+      "categorie": "Let op-tekst onder de intro",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "letop:zonder-link"
+      },
+      "regel_id": "legaliseren_letop",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 26,
+        "eens": 192,
+        "n": 218
+      },
+      "titel": "Let op-zin heeft geen link naar Legaliseren van Nederlandse documenten",
+      "toelichting": "De titel van de pagina in de zin is altijd een link naar /legaliseren/nederlandse-documenten.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/bangladesh",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/benin",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/cambodja",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/canada",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/cyprus",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/egypte",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/iran",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/jamaica",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/jemen",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kenia",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/marokko",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/nauru",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/oekraine",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/paraguay",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/roemenie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/senegal",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/somalie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/taiwan",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/tanzania",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/tonga",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/tsjechie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/uganda",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/venezuela",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/verenigde-arabische-emiraten",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/verenigde-staten-van-amerika",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/vietnam"
+      ],
+      "vingerafdruk": "c1b075af40758072d6e3a64362eb4590780df510",
+      "voorgestelde_actie": "Maak de paginatitel in de zin een link.",
+      "waargenomen": "bangladesh: geen link | benin: geen link | cambodja: geen link | canada: geen link | cyprus: geen link | egypte: geen link | iran: geen link | jamaica: geen link | jemen: geen link | kenia: geen link | marokko: geen link | nauru: geen link | oekraine: geen link | paraguay: geen link | roemenie: geen link | senegal: geen link | somalie: geen link | taiwan: geen link | tanzania: geen link | tonga: geen link | tsjechie: geen link | uganda: geen link | venezuela: geen link | verenigde-arabische-emiraten: geen link | verenigde-staten-van-amerika: geen link | vietnam: geen link",
+      "zekerheid": "middel",
+      "zusters": [
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/afghanistan",
+          "variant": "afghanistan",
+          "waarde": "in Afghanistan"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/albanie",
+          "variant": "albanie",
+          "waarde": "in Albanië"
+        },
+        {
+          "url": "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/algerije",
+          "variant": "algerije",
+          "waarde": "in Algerije"
+        }
+      ]
+    },
+    {
+      "bewijs_hash": "2b0149be6c142b6cc4209a269208f484f0849685",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "blok-ontbreekt:contact"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 2,
+        "eens": 213,
+        "n": 215
+      },
+      "titel": "Vast blok ontbreekt: Contact",
+      "toelichting": "Elke landenpagina heeft het blok “Contact”.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/india",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/portugal"
+      ],
+      "vingerafdruk": "0d07cd2335b76b5020e2ed1c914bc9d065658215",
+      "voorgestelde_actie": "Beoordeel of het blok hier bewust ontbreekt.",
+      "waargenomen": "india: ontbreekt | portugal: ontbreekt",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "3579ed6942d0886575ddbd3a29980985e48c1071",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "blok-ontbreekt:heeft u het document nog niet?"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 5,
+        "eens": 210,
+        "n": 215
+      },
+      "titel": "Vast blok ontbreekt: Heeft u het document nog niet?",
+      "toelichting": "Elke landenpagina heeft het blok “Heeft u het document nog niet?”.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/afghanistan",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/noord-korea",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/oost-timor",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/papoea-nieuw-guinea",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/salomonseilanden"
+      ],
+      "vingerafdruk": "0e6ab5097d2c1e8ef0f8259ea1a9b3bb4c28aa8c",
+      "voorgestelde_actie": "Beoordeel of het blok hier bewust ontbreekt.",
+      "waargenomen": "afghanistan: ontbreekt | noord-korea: ontbreekt | oost-timor: ontbreekt | papoea-nieuw-guinea: ontbreekt | salomonseilanden: ontbreekt",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "33d461e1417594b301e5e784b33d5d153810ef66",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "blok-ontbreekt:meer over legaliseren"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 214,
+        "n": 215
+      },
+      "titel": "Vast blok ontbreekt: Meer over legaliseren",
+      "toelichting": "Elke landenpagina heeft het blok “Meer over legaliseren”.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/india"
+      ],
+      "vingerafdruk": "b124a56d51ba9da79a542407362b99e9aca541c6",
+      "voorgestelde_actie": "Beoordeel of het blok hier bewust ontbreekt.",
+      "waargenomen": "india: ontbreekt",
+      "zekerheid": "hoog",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "3cb337d90022aca22699d34402d6602ceddd1c81",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "blok-ontbreekt:na legalisatie"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 3,
+        "eens": 212,
+        "n": 215
+      },
+      "titel": "Vast blok ontbreekt: Na legalisatie",
+      "toelichting": "Elke landenpagina heeft het blok “Na legalisatie”.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/ierland",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/irak",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/macau-sar"
+      ],
+      "vingerafdruk": "13814d7e803b92404adee4b2c808f6e09eada9a0",
+      "voorgestelde_actie": "Beoordeel of het blok hier bewust ontbreekt.",
+      "waargenomen": "ierland: ontbreekt | irak: ontbreekt | macau-sar: ontbreekt",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "9e18e2a9062486da2a6ee6873a228f759063de0f",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "blok-volgorde"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 214,
+        "n": 215
+      },
+      "titel": "Vaste blokken staan in een andere volgorde",
+      "toelichting": "De volgorde is: Goed om te weten → Heeft u het document nog niet? → Na legalisatie → Contact → Meer over legaliseren.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/chili"
+      ],
+      "vingerafdruk": "eb8d5e3204925d0450e9f5c356c13b5d3f5342c3",
+      "voorgestelde_actie": "Zet de blokken in de vaste volgorde.",
+      "waargenomen": "chili: Goed om te weten → Heeft u het document nog niet? → Na legalisatie → Meer over legaliseren → Contact",
+      "zekerheid": "hoog",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "db378b9b9f6d4e7a01769da2e348a7f8fc273e8f",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "stap-aantal"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 2,
+        "eens": 213,
+        "n": 215
+      },
+      "titel": "Aantal stappen in de tekst klopt niet met de pagina",
+      "toelichting": "De tekst noemt hoeveel stappen er zijn; dat aantal moet kloppen.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/oekraine",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/san-marino"
+      ],
+      "vingerafdruk": "c85836bfe1c2057883f443ef659d567364b3f794",
+      "voorgestelde_actie": "Pas de tekst of de stappen aan.",
+      "waargenomen": "oekraine: tekst zegt 2, pagina heeft 1 | san-marino: tekst zegt 2, pagina heeft 1",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "89a3317ccd8f4f8967c3ed80853d1d06ab03aaf9",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "stap-nummering"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 2,
+        "eens": 213,
+        "n": 215
+      },
+      "titel": "Stapnummering loopt niet door vanaf 1",
+      "toelichting": "De stappen zijn doorlopend genummerd: Stap 1, Stap 2, enzovoort.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/oekraine",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/san-marino"
+      ],
+      "vingerafdruk": "cee5498d482446729fd51d856e097798bacdc517",
+      "voorgestelde_actie": "Pas de nummering aan.",
+      "waargenomen": "oekraine: stappen: 2 | san-marino: stappen: 2",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "9a495cdf72e9cc3c5f77a8dd62fe41b3ce70ec75",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "stap-scheiding"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 2,
+        "eens": 213,
+        "n": 215
+      },
+      "titel": "Stapkop met punt in plaats van dubbele punt",
+      "toelichting": "Alle andere pagina's schrijven “Stap 1: …”.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/cuba",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/tonga"
+      ],
+      "vingerafdruk": "4422287ab688078e9de35e0895c6ab0a8c501fd4",
+      "voorgestelde_actie": "Schrijf “Stap 1:” met een dubbele punt.",
+      "waargenomen": "cuba: “Stap 1.” | tonga: “Stap 1.”",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "347e9879fca307b3edffe56067213942aab2ede1",
+      "categorie": "Opbouw van de pagina",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "volgorde-omgekeerd"
+      },
+      "regel_id": "legaliseren_opbouw",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 214,
+        "n": 215
+      },
+      "titel": "Eerst legaliseren, dan vertalen (niet op de lijst met bekende landen)",
+      "toelichting": "Bij de meeste landen vertaalt u eerst. Alleen japan, mexico staan op de lijst met een omgekeerde volgorde.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/palestijnse-gebieden"
+      ],
+      "vingerafdruk": "fd7d11bce6422dea19928e02a672ec46d21312c4",
+      "voorgestelde_actie": "Beoordeel of de omgekeerde volgorde bewust is en zet het land op de lijst.",
+      "waargenomen": "palestijnse-gebieden: eerst legaliseren, dan vertalen",
+      "zekerheid": "hoog",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "b25c04c7672fb75ea30295500187a053b0d1d083",
+      "categorie": "Links onder Meer over legaliseren",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "meer-bemiddeling-te-veel"
+      },
+      "regel_id": "legaliseren_meer",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 14,
+        "eens": 200,
+        "n": 214
+      },
+      "titel": "Link naar bemiddeling door het CDC, maar de pagina heeft de sectie Hulp nodig niet",
+      "toelichting": "De link naar Hulp bij het opvragen en laten legaliseren hoort bij de sectie “Hulp nodig bij het opvragen en legaliseren?”.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/chili",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/dominica",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/ierland",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/ijsland",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/jamaica",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/japan",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kaapverdie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kameroen",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kenia",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kosovo",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/nauru",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/singapore",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/trinidad-en-tobago",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/tuvalu"
+      ],
+      "vingerafdruk": "28f232eb5abcb00ba9f6143a9e27d603d62e1582",
+      "voorgestelde_actie": "Beoordeel of de sectie of de link moet vervallen.",
+      "waargenomen": "chili: link naar bemiddeling, geen sectie Hulp nodig… | dominica: link naar bemiddeling, geen sectie Hulp nodig… | ierland: link naar bemiddeling, geen sectie Hulp nodig… | ijsland: link naar bemiddeling, geen sectie Hulp nodig… | jamaica: link naar bemiddeling, geen sectie Hulp nodig… | japan: link naar bemiddeling, geen sectie Hulp nodig… | kaapverdie: link naar bemiddeling, geen sectie Hulp nodig… | kameroen: link naar bemiddeling, geen sectie Hulp nodig… | kenia: link naar bemiddeling, geen sectie Hulp nodig… | kosovo: link naar bemiddeling, geen sectie Hulp nodig… | nauru: link naar bemiddeling, geen sectie Hulp nodig… | singapore: link naar bemiddeling, geen sectie Hulp nodig… | trinidad-en-tobago: link naar bemiddeling, geen sectie Hulp nodig… | tuvalu: link naar bemiddeling, geen sectie Hulp nodig…",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "817d0c9c156b7d3d646c1821834acff11b774085",
+      "categorie": "Links onder Meer over legaliseren",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "meer-mist:/legaliseren/apostille"
+      },
+      "regel_id": "legaliseren_meer",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 12,
+        "eens": 202,
+        "n": 214
+      },
+      "titel": "Apostille-link ontbreekt onder Meer over legaliseren: Wat is een apostille?",
+      "toelichting": "De pagina noemt een apostille als manier om te legaliseren. Dan horen de links “Wat is een apostille?” en “In welke landen is een apostille geldig?” onder Meer over legaliseren te staan.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/canada",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/china",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/ierland",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/ijsland",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/indonesie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/jamaica",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/japan",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kaapverdie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kosovo",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/rwanda",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/saoedi-arabie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/senegal"
+      ],
+      "vingerafdruk": "483dc9cd5dd8d2717d1486aa7a2c92c8dac9c126",
+      "voorgestelde_actie": "Voeg de link toe.",
+      "waargenomen": "canada: pagina noemt een apostille, link ontbreekt | china: pagina noemt een apostille, link ontbreekt | ierland: pagina noemt een apostille, link ontbreekt | ijsland: pagina noemt een apostille, link ontbreekt | indonesie: pagina noemt een apostille, link ontbreekt | jamaica: pagina noemt een apostille, link ontbreekt | japan: pagina noemt een apostille, link ontbreekt | kaapverdie: pagina noemt een apostille, link ontbreekt | kosovo: pagina noemt een apostille, link ontbreekt | rwanda: pagina noemt een apostille, link ontbreekt | saoedi-arabie: pagina noemt een apostille, link ontbreekt | senegal: pagina noemt een apostille, link ontbreekt",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "eaebe6a7a8e24c170cf8f51239f4dc6215003400",
+      "categorie": "Links onder Meer over legaliseren",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "meer-mist:/legaliseren/buitenlandse-documenten/bemiddeling-cdc"
+      },
+      "regel_id": "legaliseren_meer",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 4,
+        "eens": 210,
+        "n": 214
+      },
+      "titel": "Link naar Hulp bij het opvragen en laten legaliseren ontbreekt onder Meer over legaliseren",
+      "toelichting": "De pagina heeft de sectie “Hulp nodig bij het opvragen en legaliseren?”. Dan hoort de link naar de bemiddeling door het CDC ook onder Meer over legaliseren te staan.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kazachstan",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kirgizie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/nigeria",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/tadzjikistan"
+      ],
+      "vingerafdruk": "d9dae20e790ab4ae8ad12076a7f030e5f4371d3b",
+      "voorgestelde_actie": "Voeg de link toe.",
+      "waargenomen": "kazachstan: pagina heeft de sectie Hulp nodig…, link ontbreekt | kirgizie: pagina heeft de sectie Hulp nodig…, link ontbreekt | nigeria: pagina heeft de sectie Hulp nodig…, link ontbreekt | tadzjikistan: pagina heeft de sectie Hulp nodig…, link ontbreekt",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "817d0c9c156b7d3d646c1821834acff11b774085",
+      "categorie": "Links onder Meer over legaliseren",
+      "eigenaar": "beoordelen",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "meer-mist:/legaliseren/landen-apostille"
+      },
+      "regel_id": "legaliseren_meer",
+      "soort": "structuur",
+      "telling": {
+        "afwijkend": 12,
+        "eens": 202,
+        "n": 214
+      },
+      "titel": "Apostille-link ontbreekt onder Meer over legaliseren: In welke landen is een apostille geldig?",
+      "toelichting": "De pagina noemt een apostille als manier om te legaliseren. Dan horen de links “Wat is een apostille?” en “In welke landen is een apostille geldig?” onder Meer over legaliseren te staan.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/canada",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/china",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/ierland",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/ijsland",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/indonesie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/jamaica",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/japan",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kaapverdie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kosovo",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/rwanda",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/saoedi-arabie",
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/senegal"
+      ],
+      "vingerafdruk": "38f8beb9c4a03e5ed3cb4bbd941bba915b54cca6",
+      "voorgestelde_actie": "Voeg de link toe.",
+      "waargenomen": "canada: pagina noemt een apostille, link ontbreekt | china: pagina noemt een apostille, link ontbreekt | ierland: pagina noemt een apostille, link ontbreekt | ijsland: pagina noemt een apostille, link ontbreekt | indonesie: pagina noemt een apostille, link ontbreekt | jamaica: pagina noemt een apostille, link ontbreekt | japan: pagina noemt een apostille, link ontbreekt | kaapverdie: pagina noemt een apostille, link ontbreekt | kosovo: pagina noemt een apostille, link ontbreekt | rwanda: pagina noemt een apostille, link ontbreekt | saoedi-arabie: pagina noemt een apostille, link ontbreekt | senegal: pagina noemt een apostille, link ontbreekt",
+      "zekerheid": "middel",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "8b8eb4f9e5d3d03138d1899b53a3fd06cbd0928e",
+      "categorie": "Spelling en typografie",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "tikfout:certifikate"
+      },
+      "regel_id": "legaliseren_tekst",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 217,
+        "n": 218
+      },
+      "titel": "Mogelijke tikfout: “certifikate” (bedoeld: “certificate”?)",
+      "toelichting": "Het woord “certifikate” staat alleen op deze pagina; “certificate” staat op 17 pagina's.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/albanie"
+      ],
+      "vingerafdruk": "605e5160af30e58a2d080e3c935c2003361b5f6f",
+      "voorgestelde_actie": "Controleer de spelling.",
+      "waargenomen": "albanie: “…verklaring van ongehuwd zijn (certifikate personale) vraagt u op bij de…”",
+      "zekerheid": "laag",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "590940d2c4aca699744fe6f3421ea47a2514002b",
+      "categorie": "Spelling en typografie",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "tikfout:rechtelijke"
+      },
+      "regel_id": "legaliseren_tekst",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 217,
+        "n": 218
+      },
+      "titel": "Mogelijke tikfout: “rechtelijke” (bedoeld: “rechterlijke”?)",
+      "toelichting": "Het woord “rechtelijke” staat alleen op deze pagina; “rechterlijke” staat op 11 pagina's.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/guinee"
+      ],
+      "vingerafdruk": "93ea1387c1c2386e05f16a0100f593b8b17755b7",
+      "voorgestelde_actie": "Controleer de spelling.",
+      "waargenomen": "guinee: “…t van een echtscheidingsakte (rechtelijke uitspraak) vraagt u op bij de…”",
+      "zekerheid": "laag",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "629b37a6dc52a4ceb39482ac8c663219619acbac",
+      "categorie": "Spelling en typografie",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "tikfout:stond"
+      },
+      "regel_id": "legaliseren_tekst",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 217,
+        "n": 218
+      },
+      "titel": "Mogelijke tikfout: “stond” (bedoeld: “stand”?)",
+      "toelichting": "Het woord “stond” staat alleen op deze pagina; “stand” staat op 158 pagina's.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/burkina-faso"
+      ],
+      "vingerafdruk": "4e66ae2ba0bf5789e87cc38262918588f6f4ef91",
+      "voorgestelde_actie": "Controleer de spelling.",
+      "waargenomen": "burkina-faso: “…d’Etat Civil) waar u staat of stond ingeschreven.…”",
+      "zekerheid": "laag",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "b2d991fc8b3642cab2ce0f1e9890efdfdda09e89",
+      "categorie": "Spelling en typografie",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "tikfout:verblijfsplaats"
+      },
+      "regel_id": "legaliseren_tekst",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 217,
+        "n": 218
+      },
+      "titel": "Mogelijke tikfout: “verblijfsplaats” (bedoeld: “verblijfplaats”?)",
+      "toelichting": "Het woord “verblijfsplaats” staat alleen op deze pagina; “verblijfplaats” staat op 27 pagina's.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/tsjechie"
+      ],
+      "vingerafdruk": "ed88e5f24a30731787c17c50db2b88d35dfa4972",
+      "voorgestelde_actie": "Controleer de spelling.",
+      "waargenomen": "tsjechie: “…n verklaring over uw woon- of verblijfsplaats kunt u aanvragen bij het Tsje…”",
+      "zekerheid": "laag",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "53ec7d6b6286d1028cb133cdba7656b0eb88093e",
+      "categorie": "Spelling en typografie",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "typografie:dubbel-woord"
+      },
+      "regel_id": "legaliseren_tekst",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 217,
+        "n": 218
+      },
+      "titel": "Woord twee keer achter elkaar",
+      "toelichting": "Hetzelfde woord staat twee keer achter elkaar.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/kosovo"
+      ],
+      "vingerafdruk": "7b837d941637e90c26c231632b7b989d44dbe855",
+      "voorgestelde_actie": "Corrigeer de plek in het CMS.",
+      "waargenomen": "kosovo: “…evens vindt u op de site van van de Haagse Conferentie vo…”",
+      "zekerheid": "hoog",
+      "zusters": []
+    },
+    {
+      "bewijs_hash": "019e262914f9411809c760ec8bf7c195413f54e2",
+      "categorie": "Spelling en typografie",
+      "eigenaar": "webredactie",
+      "elders": "",
+      "locatie": {
+        "familie": "legaliseren-landenpaginas",
+        "sleutel": "typografie:kleine-letter-na-punt"
+      },
+      "regel_id": "legaliseren_tekst",
+      "soort": "schrijfrichtlijn",
+      "telling": {
+        "afwijkend": 1,
+        "eens": 217,
+        "n": 218
+      },
+      "titel": "Zin begint met een kleine letter",
+      "toelichting": "Een nieuwe zin begint met een hoofdletter.",
+      "urls": [
+        "https://www.nederlandwereldwijd.nl/legaliseren/buitenlandse-documenten/bulgarije"
+      ],
+      "vingerafdruk": "d5ac96403f3ad26a908e26a11bceb5ca6c4b3f3f",
+      "voorgestelde_actie": "Corrigeer de plek in het CMS.",
+      "waargenomen": "bulgarije: “…zetten geen apostille op vertalingen. op de vertaling legalisere…”",
+      "zekerheid": "hoog",
+      "zusters": []
+    }
+  ],
+  "datum": "2026-12-07",
+  "familie": "legaliseren-landenpaginas",
+  "waarschuwingen": []
+}
