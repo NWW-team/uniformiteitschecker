@@ -53,6 +53,11 @@ def laad_families() -> dict[str, dict]:
     return {f["id"]: f for f in config["families"]}
 
 
+def _lees_referentie(snapshot_pad: pathlib.Path) -> dict:
+    pad = snapshot.referentiepad(snapshot_pad)
+    return json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
+
+
 def _cmd_controleer(args: argparse.Namespace) -> int:
     families = laad_families()
 
@@ -64,6 +69,7 @@ def _cmd_controleer(args: argparse.Namespace) -> int:
         familie = families[paginas[0].familie]
         problemen: list[str] = []
         snapshot_pad = pathlib.Path(args.vanuit_snapshot)
+        referentie = _lees_referentie(snapshot_pad)
         print(f"Snapshot gelezen: {len(paginas)} pagina's uit {snapshot_pad}")
     else:
         if args.familie not in families:
@@ -79,6 +85,11 @@ def _cmd_controleer(args: argparse.Namespace) -> int:
             print("Geen pagina's opgehaald.", file=sys.stderr)
             return 1
         snapshot_pad = snapshot.schrijf(paginas, familie["id"])
+        referentie = snapshot.haal_referentie(familie)
+        if referentie:
+            snapshot.referentiepad(snapshot_pad).write_text(
+                json.dumps(referentie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+            )
         print(f"Snapshot geschreven: {snapshot_pad} ({len(paginas)} pagina's)")
 
     for probleem in problemen:
@@ -89,6 +100,8 @@ def _cmd_controleer(args: argparse.Namespace) -> int:
         paginas,
         min_zusters=familie.get("min_zusters", 5),
         min_eensgezind=familie.get("min_eensgezind", 0.8),
+        # Alleen voor families die het vragen: niet elke detector accepteert extra opties.
+        **({"referentie": referentie} if familie.get("referentie") else {}),
     )
 
     datum = snapshot_pad.parent.name

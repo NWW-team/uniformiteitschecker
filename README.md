@@ -17,7 +17,7 @@ de code: ze stellen een andere vraag en hebben een andere bron van waarheid.
 |---|---|---|
 | Vraag | Staat er een afgeraden term op de site? | Wijkt één landenpagina af van de rest? |
 | Norm | `config/termen.yaml`, door de redactie beheerd | de zusterpagina's zelf, geen externe bron nodig |
-| Bereik | elke rubriek die je in `config/sites.yaml` afbakent | één familie tegelijk: `consulaire-tarieven` en `paspoort-landenpaginas` |
+| Bereik | elke rubriek die je in `config/sites.yaml` afbakent | één familie tegelijk: `consulaire-tarieven`, `paspoort-landenpaginas` en `legaliseren-landenpaginas` |
 | Uitvoer | `rapport/rapport.html` + `rapport/bevindingen.json` | `uitvoer/rapport.html`, één tabblad per familie |
 
 Beide draaien netwerkvrij te testen en beide melden alleen; geen van beide
@@ -125,6 +125,47 @@ afwijkt, in vijf detectoren (`checker/detectie/stappenplan.py`):
 Wat een pagina "beweert" staat in `regels/kernbeweringen.yaml`; een regel toevoegen is een
 blok YAML. Structuurafwijkingen komen in de groep *Beoordelen: bewust of niet?*, omdat het
 juiste antwoord er niet uit de zusterpagina's volgt.
+
+### Familie `legaliseren-landenpaginas`
+
+De ~218 pagina's onder `/legaliseren/buitenlandse-documenten/<land>` volgen één vaste opbouw:
+intro, de Let op-zin, Goed om te weten, de stappen, Heeft u het document nog niet?, Na
+legalisatie, Contact en Meer over legaliseren. Anders dan bij de paspoortpagina's is die opbouw
+een afspraak en geen statistiek, dus de regels staan vast in `regels/legaliseren.yaml`, samen
+met de landen die bewust anders zijn. Alles daarbuiten is een signaal.
+
+Deze familie leest de **markdown** van de site (`Accept: text/markdown`, zie
+`checker/bronnen/markdown.py`): kleiner dan de HTML en zonder uitklap-opmaak. Wat markdown
+niet laat zien, zoals of een tekstblok een callout is, lezen we dus ook niet.
+
+| Detector | Controleert |
+|---|---|
+| `legaliseren_letop` | De Let op-zin onder de intro: aanwezig, standaardtekst (in of op), link naar `/legaliseren/nederlandse-documenten`, landnaam gelijk aan de kop, geen extra spatie |
+| `legaliseren_opbouw` | Vaste blokken en hun volgorde, één h1 met vast patroon, kopniveaus, stapnummering en het aantal stappen in de tekst, omgekeerde volgorde van vertalen en legaliseren, standaardtekst van Na legalisatie en Contact |
+| `legaliseren_meer` | Links onder Meer over legaliseren: apostille-links precies als de pagina een apostille noemt (en de lijst op `/legaliseren/landen-apostille` klopt), bemiddelingslink bij de sectie Hulp nodig, geen onverwachte links |
+| `legaliseren_ambassade` | De stap met legalisatie door de Nederlandse ambassade heeft afspraak, kosten en duur, en een link bij de afspraak |
+| `legaliseren_links` | Links die niet werken (404, domein bestaat niet), links die niet te controleren waren, en linkteksten als "hier" |
+| `legaliseren_tekst` | Spatie voor een leesteken, dubbele spaties, ontbrekende spatie na een punt, kleine letter na een punt, dubbel woord, en mogelijke tikfouten |
+
+De tikfoutcontrole gebruikt geen woordenlijst: de rest van de familie is de norm. Een woord dat
+op minstens 8 pagina's staat is goed gespeld; een woord dat op één pagina staat en midden in het
+woord één letter afwijkt, is een kandidaat (zekerheid *laag*).
+
+**Linkcontrole.** Interne links worden tegen de sitemap gelegd (geen verzoek nodig), de rest krijgt
+één HEAD of GET per unieke URL, met de uitkomst in `.cache/links.json`. Een 403 of 429 is geen
+kapotte link maar een robotblokkade en komt gebundeld onder *niet te controleren*. Kan de
+omgeving een host niet bereiken (bijvoorbeeld een sandbox met een netwerkproxy), dan staat de
+link als *niet gecontroleerd* in de snapshot en niet als fout in het rapport. Draai de volledige
+controle dus in een omgeving met uitgaand verkeer, zoals een GitHub Action.
+
+```bash
+python -m checker controleer --familie legaliseren-landenpaginas
+```
+
+Bekende uitzonderingen (Heilige Stoel, Somalië en Rusland hebben een eigen opzet; Cuba en de VAE
+missen bewust onderdelen van de ambassadestap; Japan en Mexico leggen eerst legaliseren op;
+Bangladesh en Pakistan staan op de apostille-lijst maar worden door Nederland niet erkend) staan
+in `regels/legaliseren.yaml`.
 
 ### Opbouw
 
@@ -241,7 +282,7 @@ sitemaps, HTML, een mini-corpus en ingekorte landenpagina's staan als fixtures i
 
 ## Status
 
-Spoor 2 heeft twee families (`consulaire-tarieven` en `paspoort-landenpaginas`),
+Spoor 2 heeft drie families (`consulaire-tarieven`, `paspoort-landenpaginas` en `legaliseren-landenpaginas`),
 handmatig te starten, en een rapport met een tabblad per familie. Volgende stappen staan in het bouwplan — negeerlijst in gebruik nemen,
 labeldrift, meer families, terminologielexicon over de hele site, en daarna NL↔EN en
 semantische tegenstrijdigheid.

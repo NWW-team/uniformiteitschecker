@@ -13,8 +13,10 @@ import json
 import pathlib
 
 from ..model import Pagina
+from . import links as linkcontrole
 from . import sitemap
 from .extractie import lees_pagina
+from .markdown import lees_markdown_pagina, splits_metadata
 from .ophalen import haal_op
 
 SNAPSHOT_MAP = pathlib.Path("data/snapshots")
@@ -32,7 +34,12 @@ def bouw_snapshot(familie: dict, *, limiet: int | None = None,
     run van 218 pagina's niet laten klappen, maar moet wel zichtbaar blijven.
     """
     index_xml = haal_op(familie["sitemap"], gebruik_cache=gebruik_cache, pauze=0)
-    urls = sitemap.filter_op_prefix(sitemap.pagina_urls(index_xml), familie["pad_prefix"])
+    alle_urls = sitemap.pagina_urls(index_xml)
+    urls = sitemap.filter_op_prefix(alle_urls, familie["pad_prefix"])
+    # Pagina's onder dezelfde prefix die geen landenpagina zijn (overzichten, uitleg).
+    uitgesloten = set(familie.get("uitsluiten", []))
+    urls = [u for u in urls if sitemap.familie_sleutel(u, familie.get("sleutel_strip", "")) not in uitgesloten]
+    markdown = familie.get("formaat") == "markdown"
     if limiet is not None:
         urls = urls[:limiet]
 
@@ -42,10 +49,11 @@ def bouw_snapshot(familie: dict, *, limiet: int | None = None,
 
     for url in urls:
         try:
-            html = haal_op(url, gebruik_cache=gebruik_cache)
+            inhoud = haal_op(url, gebruik_cache=gebruik_cache, markdown=markdown)
+            lees = lees_markdown_pagina if markdown else lees_pagina
             paginas.append(
-                lees_pagina(
-                    html,
+                lees(
+                    inhoud,
                     url,
                     familie=familie["id"],
                     familie_sleutel=sitemap.familie_sleutel(url, familie.get("sleutel_strip", "")),
@@ -57,7 +65,27 @@ def bouw_snapshot(familie: dict, *, limiet: int | None = None,
         except Exception as fout:
             problemen.append(f"{url}: {fout}")
 
+    if familie.get("controleer_links"):
+        linkcontrole.controleer_links(paginas, alle_urls)
+
     return paginas, problemen
+
+
+def haal_referentie(familie: dict, *, gebruik_cache: bool = True) -> dict:
+    """Pagina's waar detectoren iets tegen afzetten, zoals de lijst van apostille-landen.
+
+    Het zijn losse pagina's van de site, geen onderdeel van de familie. We bewaren de
+    markdown, zodat detectie offline blijft: de detector leest dit bestand en raakt het
+    netwerk niet.
+    """
+    return {
+        naam: splits_metadata(haal_op(url, gebruik_cache=gebruik_cache, markdown=True))[1]
+        for naam, url in familie.get("referentie", {}).items()
+    }
+
+
+def referentiepad(snapshot_pad: pathlib.Path) -> pathlib.Path:
+    return snapshot_pad.with_name(snapshot_pad.stem + ".referentie.json")
 
 
 def schrijf(paginas: list[Pagina], familie_id: str, *, datum: str | None = None) -> pathlib.Path:

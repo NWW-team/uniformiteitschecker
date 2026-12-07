@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Callable, Iterable
 
 from ..model import Bevinding, Pagina
-from . import opmaak, stappenplan, zustertabellen
+from . import legaliseren, opmaak, stappenplan, zustertabellen
 
 Detector = Callable[..., list[Bevinding]]
 
@@ -22,6 +22,12 @@ _REGISTER: dict[str, Detector] = {
     stappenplan.REGEL_KOPPEN: stappenplan.detecteer_koppen,
     stappenplan.REGEL_ZINNEN: stappenplan.detecteer_zinnen,
     stappenplan.REGEL_BEWERINGEN: stappenplan.detecteer_beweringen,
+    legaliseren.REGEL_LETOP: legaliseren.detecteer_letop,
+    legaliseren.REGEL_OPBOUW: legaliseren.detecteer_opbouw,
+    legaliseren.REGEL_MEER: legaliseren.detecteer_meer,
+    legaliseren.REGEL_AMBASSADE: legaliseren.detecteer_ambassade,
+    legaliseren.REGEL_LINKS: legaliseren.detecteer_links,
+    legaliseren.REGEL_TEKST: legaliseren.detecteer_tekst,
 }
 
 # Bovengrens per detector per run. Slaat een detector hierdoorheen, dan is er vrijwel
