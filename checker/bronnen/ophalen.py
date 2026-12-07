@@ -29,25 +29,40 @@ class OphaalFout(Exception):
     """De pagina kon niet opgehaald worden."""
 
 
-def _cachepad(url: str) -> pathlib.Path:
-    return CACHE_MAP / (hashlib.sha1(url.encode("utf-8")).hexdigest() + ".html")
+def _cachepad(url: str, markdown: bool = False) -> pathlib.Path:
+    return CACHE_MAP / (hashlib.sha1(url.encode("utf-8")).hexdigest() + (".md" if markdown else ".html"))
 
 
-def haal_op(url: str, *, gebruik_cache: bool = True, pauze: float = PAUZE_SECONDEN) -> str:
+def haal_op(
+    url: str,
+    *,
+    gebruik_cache: bool = True,
+    pauze: float = PAUZE_SECONDEN,
+    markdown: bool = False,
+) -> str:
     """Haal één URL op, met cache en retry.
+
+    Met `markdown=True` vraagt de client `Accept: text/markdown`; de site geeft dan
+    dezelfde pagina als markdown met YAML-metadata terug (kleiner dan de HTML, en
+    zonder uitklap-opmaak). De cache houdt beide vormen gescheiden.
 
     Retry gebruikt oplopende wachttijd; bij een 404 is opnieuw proberen zinloos, dus
     die faalt direct.
     """
-    cache = _cachepad(url)
+    cache = _cachepad(url, markdown)
     if gebruik_cache and cache.exists():
         return cache.read_text(encoding="utf-8")
 
     laatste: Exception | None = None
     for poging in range(MAX_POGINGEN):
         try:
-            verzoek = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            headers = {"User-Agent": USER_AGENT}
+            if markdown:
+                headers["Accept"] = "text/markdown"
+            verzoek = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(verzoek, timeout=30) as antwoord:
+                if markdown and "markdown" not in antwoord.headers.get("Content-Type", ""):
+                    raise OphaalFout(f"{url}: geen markdown teruggekregen")
                 html = antwoord.read().decode("utf-8", "replace")
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_text(html, encoding="utf-8")
