@@ -144,19 +144,11 @@ niet laat zien, zoals of een tekstblok een callout is, lezen we dus ook niet.
 | `legaliseren_opbouw` | Vaste blokken en hun volgorde, één h1 met vast patroon, kopniveaus, stapnummering en het aantal stappen in de tekst, omgekeerde volgorde van vertalen en legaliseren, standaardtekst van Na legalisatie en Contact |
 | `legaliseren_meer` | Links onder Meer over legaliseren: apostille-links precies als de pagina een apostille noemt (en de lijst op `/legaliseren/landen-apostille` klopt), bemiddelingslink bij de sectie Hulp nodig, geen onverwachte links |
 | `legaliseren_ambassade` | De stap met legalisatie door de Nederlandse ambassade heeft afspraak, kosten en duur, en een link bij de afspraak |
-| `legaliseren_links` | Links die niet werken (404, domein bestaat niet), links die niet te controleren waren, en linkteksten als "hier" |
 | `legaliseren_tekst` | Spatie voor een leesteken, dubbele spaties, ontbrekende spatie na een punt, kleine letter na een punt, dubbel woord, en mogelijke tikfouten |
 
 De tikfoutcontrole gebruikt geen woordenlijst: de rest van de familie is de norm. Een woord dat
 op minstens 8 pagina's staat is goed gespeld; een woord dat op één pagina staat en midden in het
 woord één letter afwijkt, is een kandidaat (zekerheid *laag*).
-
-**Linkcontrole.** Interne links worden tegen de sitemap gelegd (geen verzoek nodig), de rest krijgt
-één HEAD of GET per unieke URL, met de uitkomst in `.cache/links.json`. Een 403 of 429 is geen
-kapotte link maar een robotblokkade en komt gebundeld onder *niet te controleren*. Kan de
-omgeving een host niet bereiken (bijvoorbeeld een sandbox met een netwerkproxy), dan staat de
-link als *niet gecontroleerd* in de snapshot en niet als fout in het rapport. Draai de volledige
-controle dus in een omgeving met uitgaand verkeer, zoals een GitHub Action.
 
 ```bash
 python -m checker controleer --familie legaliseren-landenpaginas

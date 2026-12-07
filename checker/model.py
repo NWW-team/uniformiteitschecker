@@ -87,8 +87,7 @@ class Pagina:
     extractie_versie: int = EXTRACTIE_VERSIE
     # Alleen gevuld voor pagina's die als markdown zijn opgehaald (zie
     # `bronnen/markdown.py`): de YAML-metadata, de markdown zelf en elke link met de kop
-    # waaronder hij staat. `status` is het resultaat van de linkcontrole (HTTP-code of een
-    # korte foutomschrijving), of None als de link niet is gecontroleerd.
+    # waaronder hij staat.
     metadata: dict[str, Any] = field(default_factory=dict)
     markdown: str = ""
     links: list[dict[str, Any]] = field(default_factory=list)

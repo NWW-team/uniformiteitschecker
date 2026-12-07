@@ -26,7 +26,6 @@ _REGISTER: dict[str, Detector] = {
     legaliseren.REGEL_OPBOUW: legaliseren.detecteer_opbouw,
     legaliseren.REGEL_MEER: legaliseren.detecteer_meer,
     legaliseren.REGEL_AMBASSADE: legaliseren.detecteer_ambassade,
-    legaliseren.REGEL_LINKS: legaliseren.detecteer_links,
     legaliseren.REGEL_TEKST: legaliseren.detecteer_tekst,
 }
 

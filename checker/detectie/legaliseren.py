@@ -7,13 +7,12 @@ over legaliseren. Wat bewust anders is (omgekeerde volgorde, de ambassadestap, p
 waar niets te legaliseren valt) staat in `regels/legaliseren.yaml`; alles daarbuiten is
 een signaal.
 
-Zes detectoren, allemaal op de markdown van de pagina:
+Vijf detectoren, allemaal op de markdown van de pagina:
 
     legaliseren_letop      de Let op-zin onder de intro: tekst, landnaam, link, plek
     legaliseren_opbouw     vaste blokken, volgorde, stapnummering, kopniveaus, standaardtekst
     legaliseren_meer       de links onder Meer over legaliseren, per land
     legaliseren_ambassade  de stap met legalisatie door de Nederlandse ambassade
-    legaliseren_links      links die niet werken
     legaliseren_tekst      spatiefouten en tikfouten
 """
 
@@ -44,7 +43,6 @@ REGEL_LETOP = "legaliseren_letop"
 REGEL_OPBOUW = "legaliseren_opbouw"
 REGEL_MEER = "legaliseren_meer"
 REGEL_AMBASSADE = "legaliseren_ambassade"
-REGEL_LINKS = "legaliseren_links"
 REGEL_TEKST = "legaliseren_tekst"
 
 CAT_LETOP = "Let op-tekst onder de intro"
@@ -53,7 +51,6 @@ CAT_KOPPEN = "Koppenstructuur"
 CAT_STANDAARD = "Afwijkingen van standaardteksten"
 CAT_MEER = "Links onder Meer over legaliseren"
 CAT_AMBASSADE = "Legalisatie door de Nederlandse ambassade"
-CAT_LINKS = "Links die niet werken"
 CAT_TEKST = "Spelling en typografie"
 
 REGELS_PAD = pathlib.Path("regels/legaliseren.yaml")
@@ -663,81 +660,7 @@ def _h3_tekst_raw(pagina: Pagina, h3_sleutel: str) -> str | None:
     return "\n".join(delen) if erin or delen else None
 
 
-# --- 5. links -----------------------------------------------------------------------
-
-# Een blokkade voor robots of een tijdelijk probleem is geen kapotte link.
-_NIET_TE_CONTROLEREN = {401, 403, 429, 999}
-_KAPOT = {404, 410}
-_VAGE_LINKTEKST = re.compile(r"^(klik hier|hier|link|lees meer|meer informatie|deze link|https?://\S+|www\.\S+)$", re.I)
-
-
-def detecteer_links(paginas: Iterable[Pagina], **_: object) -> list[Bevinding]:
-    """Links met een foutstatus, gegroepeerd per URL, en linkteksten die niets zeggen."""
-    alle = list(paginas)
-    per_url: dict[str, list[tuple[Pagina, dict]]] = defaultdict(list)
-    vaag: list[tuple[Pagina, str]] = []
-    onduidelijk: dict[str, list[tuple[Pagina, dict]]] = defaultdict(list)
-    for p in alle:
-        for l in p.links:
-            if _VAGE_LINKTEKST.match(l["tekst"].strip()):
-                vaag.append((p, f"“{_afkappen(l['tekst'], 40)}” → {_afkappen(l['url'], 60)}"))
-            status = l.get("status")
-            if status in (None, 200):
-                continue
-            url = urllib.parse.urljoin(p.url, l["url"])
-            if status in _KAPOT or (isinstance(status, int) and status >= 500) or status == "dns":
-                per_url[url].append((p, l))
-            else:
-                onduidelijk[url].append((p, l))
-
-    bevindingen: list[Bevinding] = []
-    for url, leden in sorted(per_url.items()):
-        status = leden[0][1]["status"]
-        omschrijving = f"HTTP {status}" if isinstance(status, int) else "domein bestaat niet"
-        bevindingen.append(
-            _meld(
-                regel_id=REGEL_LINKS, soort=SOORT_SCHRIJFRICHTLIJN, categorie=CAT_LINKS,
-                titel=f"Link werkt niet ({omschrijving}): {_afkappen(url, 80)}",
-                sleutel=f"link:{url}",
-                afwijkend=[(p, f"“{_afkappen(l['tekst'], 50)}” onder {l['sectie'] or 'de intro'}") for p, l in leden],
-                n=len(alle),
-                toelichting="De link gaf bij de controle geen werkende pagina terug.",
-                actie="Vervang of verwijder de link.",
-                zekerheid="hoog" if status in _KAPOT or status == "dns" else "middel",
-            )
-        )
-    if onduidelijk:
-        per_pagina: dict[str, tuple[Pagina, list[str]]] = {}
-        for url, leden in onduidelijk.items():
-            for p, l in leden:
-                per_pagina.setdefault(p.url, (p, []))[1].append(f"{urllib.parse.urlsplit(url).hostname} ({l['status']})")
-        bevindingen.append(
-            _meld(
-                regel_id=REGEL_LINKS, soort=SOORT_STRUCTUUR, categorie=CAT_LINKS,
-                titel="Links die niet automatisch te controleren waren",
-                sleutel="links-niet-te-controleren",
-                afwijkend=[(p, "; ".join(sorted(set(h)))) for p, h in per_pagina.values()],
-                n=len(alle),
-                toelichting="Deze sites weigerden het verzoek (403 of 429), gaven een time-out of een andere fout. Dat betekent meestal dat de site robots blokkeert, niet dat de link kapot is.",
-                actie="Open de links een keer handmatig in de browser.",
-                zekerheid="laag",
-            )
-        )
-    if vaag:
-        bevindingen.append(
-            _meld(
-                regel_id=REGEL_LINKS, soort=SOORT_SCHRIJFRICHTLIJN, categorie=CAT_LINKS,
-                titel="Linktekst zegt niet waar de link naartoe gaat",
-                sleutel="linktekst-vaag",
-                afwijkend=vaag, n=len(alle),
-                toelichting="Linkteksten als “hier” of een kaal webadres zeggen niet wat de bezoeker krijgt.",
-                actie="Gebruik de naam van de pagina als linktekst.",
-            )
-        )
-    return bevindingen
-
-
-# --- 6. spelling en typografie -------------------------------------------------------
+# --- 5. spelling en typografie -------------------------------------------------------
 
 _ZONDER_PUNT = {"bijv", "enz", "resp", "etc", "vgl", "zgn", "evt", "ca", "nr", "mr", "dr", "drs", "ir", "bv", "dhr", "mevr"}
 _DUBBEL_TOEGESTAAN = {"had", "dat", "wie", "die", "wat", "er"}

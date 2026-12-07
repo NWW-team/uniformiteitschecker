@@ -95,7 +95,7 @@ def links(body: str) -> list[dict[str, Any]]:
         if m and len(m.group(1)) == 2:
             sectie = platte_tekst(m.group(2)).strip()
         for tekst, url in _LINK.findall(regel):
-            uit.append({"tekst": tekst.strip(), "url": url, "sectie": sectie, "status": None})
+            uit.append({"tekst": tekst.strip(), "url": url, "sectie": sectie})
     return uit
 
 

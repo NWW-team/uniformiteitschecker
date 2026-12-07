@@ -64,13 +64,11 @@ families:
       - bemiddeling-cdc
     referentie:
       apostille_landen: https://www.nederlandwereldwijd.nl/legaliseren/landen-apostille
-    controleer_links: true
     detectoren:
       - legaliseren_letop
       - legaliseren_opbouw
       - legaliseren_meer
       - legaliseren_ambassade
-      - legaliseren_links
       - legaliseren_tekst
     min_zusters: 5
     min_eensgezind: 0.8

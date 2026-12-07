@@ -13,7 +13,6 @@ import json
 import pathlib
 
 from ..model import Pagina
-from . import links as linkcontrole
 from . import sitemap
 from .extractie import lees_pagina
 from .markdown import lees_markdown_pagina, splits_metadata
@@ -64,9 +63,6 @@ def bouw_snapshot(familie: dict, *, limiet: int | None = None,
             )
         except Exception as fout:
             problemen.append(f"{url}: {fout}")
-
-    if familie.get("controleer_links"):
-        linkcontrole.controleer_links(paginas, alle_urls)
 
     return paginas, problemen
 

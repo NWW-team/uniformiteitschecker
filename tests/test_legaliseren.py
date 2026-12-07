@@ -2,11 +2,8 @@
 
 import json
 import pathlib
-import tempfile
 import unittest
-from unittest import mock
 
-from checker.bronnen import links as linkcontrole
 from checker.bronnen import markdown as md
 from checker.bronnen import ophalen
 from checker.detectie import legaliseren as L
@@ -248,68 +245,6 @@ class TestAmbassade(unittest.TestCase):
         self.assertIsNone(L.ambassade_stap(_p("canada")))
 
 
-class TestLinks(unittest.TestCase):
-    def test_kapotte_links_worden_per_url_gebundeld(self):
-        a, b = _p("canada"), _p("duitsland")
-        for p in (a, b):
-            p.links = [{"tekst": "x", "url": "https://kapot.example/y", "sectie": "Contact", "status": 404}]
-        gevonden = L.detecteer_links([a, b])
-        self.assertEqual(len(gevonden), 1)
-        self.assertEqual(len(gevonden[0].urls), 2)
-
-    def test_blokkade_is_geen_kapotte_link(self):
-        p = _p("canada")
-        p.links = [{"tekst": "x", "url": "https://hcch.example/", "sectie": "", "status": 403}]
-        gevonden = L.detecteer_links([p])
-        self.assertEqual([b.zekerheid for b in gevonden], ["laag"])
-        self.assertNotIn("werkt niet", gevonden[0].titel)
-
-    def test_ongecontroleerd_en_in_orde_geven_niets(self):
-        p = _p("canada")
-        p.links = [{"tekst": "x", "url": "/a", "sectie": "", "status": None}, {"tekst": "y", "url": "/b", "sectie": "", "status": 200}]
-        self.assertEqual(L.detecteer_links([p]), [])
-
-    def test_vage_linktekst(self):
-        p = _p("canada")
-        p.links = [{"tekst": "hier", "url": "/a", "sectie": "", "status": 200}]
-        self.assertEqual(len(_met(L.detecteer_links([p]), "Linktekst")), 1)
-
-    def test_controle_gebruikt_sitemap_en_cache(self):
-        p = _p("canada")
-        p.links = [
-            {"tekst": "a", "url": "/legaliseren/apostille", "sectie": "", "status": None},
-            {"tekst": "b", "url": "https://extern.example/x", "sectie": "", "status": None},
-            {"tekst": "c", "url": "mailto:a@b.nl", "sectie": "", "status": None},
-        ]
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(linkcontrole, "controleer_url", return_value=404) as vraag:
-            cache = pathlib.Path(tmp) / "links.json"
-            linkcontrole.controleer_links([p], ["https://www.nederlandwereldwijd.nl/legaliseren/apostille"], cache_pad=cache, pauze=False)
-            self.assertEqual([l["status"] for l in p.links], [200, 404, None])
-            vraag.assert_called_once_with("https://extern.example/x")
-            linkcontrole.controleer_links([p], [], cache_pad=cache, pauze=False)
-            self.assertEqual(vraag.call_count, 2)  # alleen de interne link is nu nieuw
-
-    def test_blokkade_door_de_omgeving_wordt_niet_onthouden(self):
-        p = _p("canada")
-        p.links = [{"tekst": "a", "url": "https://extern.example/x", "sectie": "", "status": None}]
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
-            linkcontrole, "controleer_url", return_value="fout: Tunnel connection failed: 403"
-        ):
-            cache = pathlib.Path(tmp) / "links.json"
-            linkcontrole.controleer_links([p], [], cache_pad=cache, pauze=False)
-            self.assertIsNone(p.links[0]["status"])
-            self.assertEqual(json.loads(cache.read_text()), {})
-
-    def test_dns_in_een_omgeving_zonder_internet_is_geen_fout(self):
-        p = _p("canada")
-        p.links = [{"tekst": "a", "url": "http://weg.example/x", "sectie": "", "status": None}]
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
-            linkcontrole, "controleer_url", return_value="dns"
-        ):
-            linkcontrole.controleer_links([p], [], cache_pad=pathlib.Path(tmp) / "l.json", pauze=False)
-        self.assertIsNone(p.links[0]["status"])
-
-
 class TestTekst(unittest.TestCase):
     def test_schone_pagina_geeft_niets(self):
         self.assertEqual(L.detecteer_tekst([_p("duitsland")]), [])
@@ -372,7 +307,7 @@ class TestFamilie(unittest.TestCase):
     def test_alle_detectoren_draaien_samen_op_echte_pagina_s(self):
         paginas = [_p(l) for l in ("canada", "duitsland", "egypte", "japan", "cuba", "chili", "bahamas", "grenada", "heilige-stoel", "somalie")]
         gevonden, _ = register.draai(
-            ["legaliseren_letop", "legaliseren_opbouw", "legaliseren_meer", "legaliseren_ambassade", "legaliseren_links", "legaliseren_tekst"],
+            ["legaliseren_letop", "legaliseren_opbouw", "legaliseren_meer", "legaliseren_ambassade", "legaliseren_tekst"],
             paginas, min_zusters=5, min_eensgezind=0.8, referentie=REFERENTIE,
         )
         self.assertTrue(gevonden)
